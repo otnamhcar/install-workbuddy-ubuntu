@@ -139,14 +139,38 @@ Repositori ini menyediakan [scripts/update-workbuddy.sh](./scripts/update-workbu
 
 ### Install updater (level user)
 
-Tidak memerlukan instalasi system-wide:
+Tidak memerlukan instalasi system-wide. Jika Anda sudah meng-install WorkBuddy AI mengikuti panduan versi sebelumnya, Anda **tidak perlu** meng-install ulang WorkBuddy AI — updater ini kompatibel mundur dan tidak menyentuh `~/.workbuddy-ai`.
 
 ```bash
+# Opsi A: dari repositori yang sudah di-clone
 mkdir -p ~/.local/bin
 install -m 755 scripts/update-workbuddy.sh ~/.local/bin/update-workbuddy
+
+# Opsi B: unduh script langsung (tanpa git clone)
+mkdir -p ~/.local/bin
+curl -fsSL https://raw.githubusercontent.com/otnamhcar/install-workbuddy-ubuntu/docs/initial-guides/scripts/update-workbuddy.sh \
+  -o ~/.local/bin/update-workbuddy
+chmod 755 ~/.local/bin/update-workbuddy
 ```
 
-Pastikan `~/.local/bin` ada di `PATH`.
+Jika Anda sebelumnya sudah membuat `~/.local/bin/update-workbuddy` sendiri, backup terlebih dahulu sebelum menimpanya:
+
+```bash
+cp ~/.local/bin/update-workbuddy ~/.local/bin/update-workbuddy.bak
+```
+
+Pastikan `~/.local/bin` ada di `PATH` (jika belum, tambahkan baris berikut ke `~/.bashrc` lalu buka ulang terminal):
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Verifikasi cepat (read-only):
+
+```bash
+update-workbuddy --check
+update-workbuddy --dry-run
+```
 
 ### Perintah yang didukung
 

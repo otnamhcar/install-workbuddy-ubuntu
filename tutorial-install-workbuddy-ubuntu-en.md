@@ -139,14 +139,38 @@ The repository provides [scripts/update-workbuddy.sh](./scripts/update-workbuddy
 
 ### Install the updater (user-level)
 
-No system-wide installation is required:
+No system-wide installation is required. If you already installed WorkBuddy AI using the previous version of this guide, you do **not** need to reinstall WorkBuddy AI — the updater is backward-compatible and leaves `~/.workbuddy-ai` untouched.
 
 ```bash
+# Option A: from a cloned repository
 mkdir -p ~/.local/bin
 install -m 755 scripts/update-workbuddy.sh ~/.local/bin/update-workbuddy
+
+# Option B: download the script directly (without git clone)
+mkdir -p ~/.local/bin
+curl -fsSL https://raw.githubusercontent.com/otnamhcar/install-workbuddy-ubuntu/docs/initial-guides/scripts/update-workbuddy.sh \
+  -o ~/.local/bin/update-workbuddy
+chmod 755 ~/.local/bin/update-workbuddy
 ```
 
-Ensure `~/.local/bin` is on your `PATH`.
+If you previously created a custom `~/.local/bin/update-workbuddy`, back it up before replacing it:
+
+```bash
+cp ~/.local/bin/update-workbuddy ~/.local/bin/update-workbuddy.bak
+```
+
+Ensure `~/.local/bin` is on your `PATH` (if not, add this to `~/.bashrc` and restart your shell):
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Quick read-only verification:
+
+```bash
+update-workbuddy --check
+update-workbuddy --dry-run
+```
 
 ### Supported commands
 

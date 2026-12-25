@@ -15,14 +15,36 @@ Covers download, `.deb` install, Electron path-with-space fix, dock icon (`Start
 
 The repository includes a user-level updater at [scripts/update-workbuddy.sh](./scripts/update-workbuddy.sh).
 
+Already installed WorkBuddy AI using the previous guide? You can adopt `update-workbuddy` directly without reinstalling WorkBuddy AI — your existing setup and `~/.workbuddy-ai` data remain untouched.
+
 Install it for your user (no system-wide installation required):
 
 ```bash
+# Option A: from a cloned repo
 mkdir -p ~/.local/bin
 install -m 755 scripts/update-workbuddy.sh ~/.local/bin/update-workbuddy
+
+# Option B: download just the script
+mkdir -p ~/.local/bin
+curl -fsSL https://raw.githubusercontent.com/otnamhcar/install-workbuddy-ubuntu/docs/initial-guides/scripts/update-workbuddy.sh \
+  -o ~/.local/bin/update-workbuddy
+chmod 755 ~/.local/bin/update-workbuddy
 ```
 
-Ensure `~/.local/bin` is on your `PATH`, then run:
+If you already have a custom `~/.local/bin/update-workbuddy`, back it up first (`cp ~/.local/bin/update-workbuddy ~/.local/bin/update-workbuddy.bak`).
+
+If `~/.local/bin` is not yet on your `PATH`, add it to `~/.bashrc`:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Verify safely (read-only):
+
+```bash
+update-workbuddy --check
+update-workbuddy --dry-run
+```
 
 | Command | Description |
 | --- | --- |
