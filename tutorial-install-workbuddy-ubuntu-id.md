@@ -24,6 +24,29 @@ uname -m
 
 ---
 
+## Fresh install otomatis (opsional)
+
+Jika Anda lebih suka memakai script dibanding menjalankan langkah manual di bawah, gunakan [scripts/install-workbuddy.sh](./scripts/install-workbuddy.sh). Script ini self-contained (unduh terlebih dahulu, hindari `curl | bash` karena prompt konfirmasi dan `sudo` membutuhkan `stdin` terminal):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/otnamhcar/install-workbuddy-ubuntu/docs/initial-guides/scripts/install-workbuddy.sh \
+  -o /tmp/install-workbuddy.sh
+chmod +x /tmp/install-workbuddy.sh
+
+# Cek preflight read-only & rencana aksi
+/tmp/install-workbuddy.sh --dry-run
+
+# Fresh install (meminta konfirmasi sebelum unduh & memanggil sudo)
+/tmp/install-workbuddy.sh
+```
+
+- Dari repo yang di-clone, tambahkan `--install-updater` untuk ikut memasang `scripts/update-workbuddy.sh` ke `~/.local/bin/update-workbuddy` (tidak menimpa file yang sudah ada).
+- Jika `workbuddyai` sudah terpasang, script keluar aman dengan kode `3` dan mengarahkan Anda ke `update-workbuddy`.
+- Jika paket konflik versi China (`workbuddy`) terpasang atau ada sisa file/folder di `/opt/WorkBuddy AI` atau `/opt/WorkBuddyAI`, script berhenti aman tanpa menghapus apa pun.
+- Catatan: Sama seperti updater, API vendor saat ini mengembalikan `sha256hash` kosong dan tanpa tanda tangan GPG, sehingga pemeriksaan integritas mengandalkan HTTPS (`TLSv1.2+`), allowlist domain resmi, `Content-Length`, dan `x-cos-meta-md5` opsional (hanya cek korupsi transfer). Fresh install langsung (live) belum diuji di VM sekali pakai.
+
+---
+
 ## 1. Unduh paket `.deb` resmi
 
 API update internasional:

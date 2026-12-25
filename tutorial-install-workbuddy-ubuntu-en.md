@@ -24,6 +24,29 @@ uname -m
 
 ---
 
+## Automated fresh install (optional)
+
+If you prefer a guided script instead of running the manual steps below, use [scripts/install-workbuddy.sh](./scripts/install-workbuddy.sh). It is self-contained (download it first rather than using `curl | bash`, because confirmation prompts and `sudo` need terminal `stdin`):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/otnamhcar/install-workbuddy-ubuntu/docs/initial-guides/scripts/install-workbuddy.sh \
+  -o /tmp/install-workbuddy.sh
+chmod +x /tmp/install-workbuddy.sh
+
+# Read-only preflight check & plan
+/tmp/install-workbuddy.sh --dry-run
+
+# Fresh install (prompts before downloading & invoking sudo)
+/tmp/install-workbuddy.sh
+```
+
+- From a cloned repo, pass `--install-updater` to also copy `scripts/update-workbuddy.sh` into `~/.local/bin/update-workbuddy` (it never overwrites an existing file there).
+- If `workbuddyai` is already installed, it exits safely with code `3` and directs you to `update-workbuddy`.
+- If the conflicting China build (`workbuddy`) is installed or leftover files exist under `/opt/WorkBuddy AI` or `/opt/WorkBuddyAI`, it stops safely without removing anything.
+- Note: Like the updater, the vendor API currently returns an empty `sha256hash` and no GPG signature, so integrity checks rely on HTTPS (`TLSv1.2+`), strict vendor domain allowlisting, `Content-Length`, and optional `x-cos-meta-md5` (transport corruption check only). Live fresh installs have not yet been tested in a disposable VM.
+
+---
+
 ## 1. Download the official `.deb`
 
 International update API:

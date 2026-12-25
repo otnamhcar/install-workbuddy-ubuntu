@@ -7,9 +7,34 @@ Guides for installing the **international** WorkBuddy AI build ([workbuddy.ai](h
 | English | [tutorial-install-workbuddy-ubuntu-en.md](./tutorial-install-workbuddy-ubuntu-en.md) |
 | Bahasa Indonesia | [tutorial-install-workbuddy-ubuntu-id.md](./tutorial-install-workbuddy-ubuntu-id.md) |
 
-Covers download, `.deb` install, Electron path-with-space fix, dock icon (`StartupWMClass`), the `update-workbuddy` updater, and troubleshooting.
+Covers download, `.deb` install, Electron path-with-space fix, dock icon (`StartupWMClass`), the `install-workbuddy.sh` fresh installer, the `update-workbuddy` updater, and troubleshooting.
 
 > Use the international package `workbuddyai` (`workbuddy.ai`), not the China package `workbuddy` (`workbuddy.cn`).
+
+## Fresh Installer (`scripts/install-workbuddy.sh`)
+
+For a fresh installation on Ubuntu or Linux Mint (`amd64`), you can follow the manual guides above or run the self-contained installer script [scripts/install-workbuddy.sh](./scripts/install-workbuddy.sh):
+
+```bash
+# Download first (recommended over `curl | bash` so prompts/sudo can read stdin)
+curl -fsSL https://raw.githubusercontent.com/otnamhcar/install-workbuddy-ubuntu/docs/initial-guides/scripts/install-workbuddy.sh \
+  -o /tmp/install-workbuddy.sh
+chmod +x /tmp/install-workbuddy.sh
+
+# Preview checks & planned steps (read-only, no .deb download, no sudo)
+/tmp/install-workbuddy.sh --dry-run
+
+# Run fresh install (asks for confirmation before downloading & installing)
+/tmp/install-workbuddy.sh
+```
+
+If cloning the repository, you can also pass `--install-updater` to install `update-workbuddy` to `~/.local/bin/update-workbuddy` after installation:
+
+```bash
+./scripts/install-workbuddy.sh --install-updater
+```
+
+If `workbuddyai` is already installed, the installer exits safely and points you to `update-workbuddy`.
 
 ## Updater (`update-workbuddy`)
 
